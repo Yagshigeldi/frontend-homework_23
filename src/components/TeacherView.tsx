@@ -1,30 +1,33 @@
-import React, { type Dispatch, type FC, type SetStateAction } from 'react'
-import type { ITeacherType } from '../types'
+import React, { type Dispatch, type FC, type SetStateAction } from "react";
+import type { ITeacherType } from "../types";
 
 interface Props {
-  data: ITeacherType[]
-  onDelete: (id: number) => void
-  setEditingItem: Dispatch<SetStateAction<ITeacherType | null>>
+  data: ITeacherType[];
+  onDelete: (id: number) => void;
+  setEditingItem: Dispatch<SetStateAction<ITeacherType | null>>;
 }
 
-const TeacherView:FC<Props> = ({data, onDelete, setEditingItem}) => {
+const TeacherView: FC<Props> = ({ data, onDelete, setEditingItem }) => {
   return (
-    <div className="overflow-x-auto w-full max-w-4xl mx-auto mt-10">
-      <table className="min-w-full bg-white rounded-xl shadow-lg overflow-hidden">
-        <thead className="bg-gray-200 text-gray-700 text-left text-sm uppercase">
+    <div className="overflow-x-auto w-full max-w-6xl mx-auto mt-12">
+      <table className="min-w-full shadow-xl rounded-2xl overflow-hidden">
+        <thead className="bg-gradient-to-r from-indigo-400 to-purple-500 text-white text-sm uppercase">
           <tr>
-            <th className="px-6 py-3">ID</th>
-            <th className="px-6 py-3">Name</th>
-            <th className="px-6 py-3">Age</th>
-            <th className="px-6 py-3">Address</th>
-            <th className="px-6 py-3">Salary</th>
-            <th className="px-6 py-3">Phone</th>
-            <th className="px-6 py-3 text-center">Actions</th>
+            <th className="px-6 py-3 text-left">#</th>
+            <th className="px-6 py-3 text-left">Ism</th>
+            <th className="px-6 py-3 text-left">Yosh</th>
+            <th className="px-6 py-3 text-left">Manzil</th>
+            <th className="px-6 py-3 text-left">Maosh</th>
+            <th className="px-6 py-3 text-left">Telefon</th>
+            <th className="px-6 py-3 text-center">Amallar</th>
           </tr>
         </thead>
-        <tbody className="text-gray-700">
+        <tbody className="bg-white text-gray-700">
           {data?.map((teacher: ITeacherType, index) => (
-            <tr key={teacher.id} className="border-t">
+            <tr
+              key={teacher.id}
+              className="hover:shadow-md transition duration-200 border-b"
+            >
               <td className="px-6 py-4">{index + 1}</td>
               <td className="px-6 py-4">{teacher.name}</td>
               <td className="px-6 py-4">{teacher.age}</td>
@@ -33,15 +36,17 @@ const TeacherView:FC<Props> = ({data, onDelete, setEditingItem}) => {
               <td className="px-6 py-4">{teacher.phone}</td>
               <td className="px-6 py-4">
                 <div className="flex justify-center gap-2">
-                  <button onClick={() => setEditingItem(teacher)}
-                    className="bg-yellow-400 hover:bg-yellow-500 text-white px-4 py-1 rounded-lg text-sm"
+                  <button
+                    onClick={() => setEditingItem(teacher)}
+                    className="px-4 py-1 text-sm bg-yellow-300 hover:bg-yellow-400 text-yellow-900 font-medium rounded-full transition"
                   >
-                    Update
+                    ✏️ Tahrirlash
                   </button>
-                  <button onClick={() => onDelete(teacher.id)}
-                    className="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded-lg text-sm"
+                  <button
+                    onClick={() => onDelete(teacher.id)}
+                    className="px-4 py-1 text-sm bg-red-400 hover:bg-red-500 text-white font-medium rounded-full transition"
                   >
-                    Delete
+                    🗑 O'chirish
                   </button>
                 </div>
               </td>
@@ -50,7 +55,7 @@ const TeacherView:FC<Props> = ({data, onDelete, setEditingItem}) => {
         </tbody>
       </table>
     </div>
-  )
-}
+  );
+};
 
-export default React.memo(TeacherView)
+export default React.memo(TeacherView);
